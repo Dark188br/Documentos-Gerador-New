@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema RP Rio de Janeiro</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Tela de Login -->
+    <div id="loginScreen" class="screen active">
+        <div class="login-container">
+            <div class="login-header">
+                <h1>🏙️ Sistema RP</h1>
+                <h2>Rio de Janeiro</h2>
+            </div>
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label for="username">Usuário</label>
+                    <input type="text" id="username" required autocomplete="username">
+                </div>
+                <div class="form-group">
+                    <label for="password">Senha</label>
+                    <input type="password" id="password" required autocomplete="current-password">
+                </div>
+                <div id="loginError" class="error-message"></div>
+                <button type="submit" class="btn btn-primary">Entrar</button>
+            </form>
+            <div class="login-footer">
+                <small>Tentativas restantes: <span id="attemptsLeft">3</span></small>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Principal -->
+    <div id="dashboardScreen" class="screen">
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h2>🏙️ RP RJ</h2>
+                <div class="user-info">
+                    <div class="user-avatar"></div>
+                    <div>
+                        <strong id="currentUser"></strong>
+                        <span id="currentRole" class="role-badge"></span>
+                    </div>
+                </div>
+            </div>
+            
+            <ul class="menu">
+                <li><a href="#" data-page="dashboard" class="active">📊 Dashboard</a></li>
+                <li><a href="#" data-page="documents">📄 Documentos</a></li>
+                <li><a href="#" data-page="citizens">👥 Cidadãos</a></li>
+                <li><a href="#" data-page="vehicles">🚗 Veículos</a></li>
+                <li><a href="#" data-page="search">🔍 Buscar</a></li>
+                <li id="menuLogs"><a href="#" data-page="logs">📋 Logs</a></li>
+                <li><a href="#" data-page="help">❓ Ajuda</a></li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <button id="logoutBtn" class="btn btn-danger">🚪 Sair</button>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <header class="topbar">
+                <h1 id="pageTitle">Dashboard</h1>
+                <div class="topbar-actions">
+                    <button id="themeToggle" class="btn btn-icon">🌙</button>
+                    <span id="currentTime"></span>
+                </div>
+            </header>
+
+            <div class="content-area">
+                <!-- Dashboard -->
+                <div id="dashboardPage" class="page active">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">📄</div>
+                            <div class="stat-info">
+                                <h3 id="totalDocs">0</h3>
+                                <p>Documentos Criados</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">👥</div>
+                            <div class="stat-info">
+                                <h3 id="totalCitizens">0</h3>
+                                <p>Cidadãos Registrados</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">🚗</div>
+                            <div class="stat-info">
+                                <h3 id="totalVehicles">0</h3>
+                                <p>Veículos</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">⚠️</div>
+                            <div class="stat-info">
+                                <h3 id="totalWarrants">0</h3>
+                                <p>Mandados Ativos</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="recent-section">
+                        <h2>Documentos Recentes</h2>
+                        <div id="recentDocs" class="doc-list"></div>
+                    </div>
+
+                    <div class="stats-section">
+                        <h2>📊 Estatísticas do Sistema</h2>
+                        <div id="statsCharts" class="stats-charts">
+                            <div class="chart-card">
+                                <h3>Documentos por Tipo</h3>
+                                <canvas id="docsTypeChart"></canvas>
+                            </div>
+                            <div class="chart-card">
+                                <h3>Atividade dos Últimos 7 Dias</h3>
+                                <canvas id="activityChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Documentos -->
+                <div id="documentsPage" class="page">
+                    <div class="page-header">
+                        <h2>Criar Documento</h2>
+                    </div>
+                    
+                    <div class="doc-selector">
+                        <button class="doc-btn" data-doc="rg">🪪 RG RP</button>
+                        <button class="doc-btn" data-doc="cpf">📋 CPF RP</button>
+                        <button class="doc-btn" data-doc="cnh">🚗 CNH RP</button>
+                        <button class="doc-btn" data-doc="mandado-prisao">⚖️ Mandado de Prisão</button>
+                        <button class="doc-btn" data-doc="mandado-busca">🔍 Mandado de Busca</button>
+                        <button class="doc-btn" data-doc="bo">🚨 Boletim de Ocorrência</button>
+                        <button class="doc-btn" data-doc="prisao-flagrante">🚔 Auto de Prisão</button>
+                        <button class="doc-btn" data-doc="multa">💰 Multa de Trânsito</button>
+                        <button class="doc-btn" data-doc="ficha-criminal">📊 Ficha Criminal</button>
+                        <button class="doc-btn" data-doc="obito">⚰️ Registro de Óbito</button>
+                    </div>
+
+                    <div id="docFormContainer" class="doc-form-container"></div>
+                </div>
+
+                <!-- Cidadãos -->
+                <div id="citizensPage" class="page">
+                    <div class="page-header">
+                        <h2>Registro de Cidadãos</h2>
+                        <button id="newCitizenBtn" class="btn btn-primary">➕ Novo Cidadão</button>
+                    </div>
+                    <div id="citizensList" class="data-list"></div>
+                </div>
+
+                <!-- Veículos -->
+                <div id="vehiclesPage" class="page">
+                    <div class="page-header">
+                        <h2>Registro de Veículos</h2>
+                        <button id="newVehicleBtn" class="btn btn-primary">➕ Novo Veículo</button>
+                    </div>
+                    <div id="vehiclesList" class="data-list"></div>
+                </div>
+
+                <!-- Buscar -->
+                <div id="searchPage" class="page">
+                    <div class="search-container">
+                        <h2>Buscar Registros</h2>
+                        <div class="search-bar">
+                            <input type="text" id="searchInput" placeholder="Digite CPF, nome, protocolo...">
+                            <button id="searchBtn" class="btn btn-primary">🔍 Buscar</button>
+                        </div>
+                        <div class="search-filters">
+                            <select id="searchType">
+                                <option value="all">Todos</option>
+                                <option value="documents">Documentos</option>
+                                <option value="citizens">Cidadãos</option>
+                                <option value="vehicles">Veículos</option>
+                            </select>
+                        </div>
+                        <div id="searchResults" class="search-results"></div>
+                    </div>
+                </div>
+
+                <!-- Logs (só para Dono e ADM) -->
+                <div id="logsPage" class="page">
+                    <div class="page-header">
+                        <h2>Logs do Sistema</h2>
+                        <button id="clearLogsBtn" class="btn btn-danger">🗑️ Limpar Logs</button>
+                    </div>
+                    <div id="logsList" class="logs-list"></div>
+                </div>
+
+                <!-- Ajuda -->
+                <div id="helpPage" class="page">
+                    <div class="help-content">
+                        <h2>Ajuda - Sistema RP RJ</h2>
+                        <div class="help-section">
+                            <h3>Cargos e Permissões</h3>
+                            <ul>
+                                <li><strong>Dono:</strong> Pode criar, editar, apagar e visualizar todos os documentos</li>
+                                <li><strong>ADM:</strong> Pode criar e visualizar documentos</li>
+                                <li><strong>Moderador:</strong> Pode criar e visualizar documentos</li>
+                                <li><strong>Staff:</strong> Pode criar e visualizar documentos</li>
+                            </ul>
+                        </div>
+                        <div class="help-section">
+                            <h3>Documentos Disponíveis</h3>
+                            <ul>
+                                <li>RG RP - Registro Geral</li>
+                                <li>CPF RP - Cadastro de Pessoa Física</li>
+                                <li>CNH RP - Carteira Nacional de Habilitação</li>
+                                <li>Mandado de Prisão</li>
+                                <li>Mandado de Busca</li>
+                                <li>Boletim de Ocorrência</li>
+                                <li>Auto de Prisão em Flagrante</li>
+                                <li>Multa de Trânsito</li>
+                                <li>Ficha Criminal</li>
+                                <li>Registro de Óbito</li>
+                            </ul>
+                        </div>
+                        <div class="help-section">
+                            <h3>Atalhos de Teclado</h3>
+                            <ul>
+                                <li><kbd>Ctrl + K</kbd> - Busca rápida</li>
+                                <li><kbd>Ctrl + D</kbd> - Dashboard</li>
+                                <li><kbd>Ctrl + N</kbd> - Novo documento</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal para formulários -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- Toast de notificações -->
+    <div id="toast" class="toast"></div>
+
+    <script src="app.js"></script>
+</body>
+  </html>
+  
